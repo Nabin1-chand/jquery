@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p>Welcome to jquery</p>
+    <p>Welcome to jquery2</p>
+
+    <p>Welcome to jquery2</p>
+
+    <p>Welcome to jquery3</p>
+    <p id="first">Welcome to jquery1</p>
+    <div id="box">Drag me</div>
+    <p id="text">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sint similique ea pariatur aliquid voluptatem
+        nobis assumenda iure fugiat reiciendis odio! Voluptates velit provident quisquam possimus facilis veritatis
+        debitis natus! Architecto?</p>
+
+
+
+
+    <div>
+        Temperature: <span id="weather-temp">--</span>
+    </div>
+    <button id="get-weather">Get Weather</button>
+
+    <p>Date of Birth:
+        <input type="text" id="dob">
+    </p>
+    <div id="draggable" class="ui-widget-content">
+        <p>Drag me around</p>
+    </div>
+</body>
+<link href="https://code.jquery.com/ui/1.10.4/themes/ui-lightness/jquery-ui.css" rel="stylesheet">
+<script src="jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.10.4/jquery-ui.js">
+</script>
+
+<script>
+    //Jquery UI
+    // => jQuery UI is a collection of user interface widgets, interactions, 
+    // and effects developed using the jQuery library to build interactive web pages
+    // jQuery UI helps developers easily add features like date pickers, dialogs, drag-and-drop, 
+    // sliders, tabs, and animations to a website without writing complex JavaScript code.
+    $(document).ready(function () {
+        console.log($);
+
+        $(function () {
+            $("#draggable").draggable();
+        });
+        // //  $('p').click()
+        // $('p').click(function () {
+        //     console.log("We clicked on p")
+        //     $(this).hide();
+        // })
+        // //  $('p').hide();
+        // //there are three main types of selectors in jquery
+        // //   element , id, class
+        // $('#first').click(function(){
+
+        // })
+        // $('#first').click(
+        //     function(){
+        //         console.log("you clicked")
+        //     }
+        // );
+        //     // other selector
+        //   $('*').click();
+        //     // $('.odd').click();
+        // $('p.first').click(
+        //     function(){
+        //         console.log('odd click')
+        //     }
+        // )
+        // Events in js
+        // Mouse event = Click, doubleclick, mouseenter, mouseleave
+        //keyboardEvent = zszs3 
+        // $('p').on('click', function(){
+        //     console.log("you clikc")
+        // })
+        // $('p').on(
+        //     {
+        //         click: function () {
+        //             console.log("Thanks for clicking", this);
+
+        //         },
+        //         mouseleave: function () {
+        //             console.log("mouse leave");
+        //         }
+        //     }
+        // )
+        // $('#text').hide(100)
+        // $("#text").hide(1000,function(){
+        //     console.log("all text were hide");
+        // })
+
+        // Animate function
+
+        //     $('#text').animate({
+        //         opacity:0.3,
+        //         height:'150px',
+        //         width:'350px',
+        //     },2000)
+        $("#dob").datepicker();
+        $("#get-weather").click(function () {
+            $.ajax({
+                url: "/api/getWeather",
+                data: { zipcode: 97201 },
+                success: function (result) {
+                    $("#weather-temp").html("<strong>" + result + "</strong> degrees");
+                },
+                error: function (xhr, status, error) {
+                    alert("Error fetching weather: " + error);
+                }
+            });
+        });
+
+
+    });
+
+</script>
+
+</html>
